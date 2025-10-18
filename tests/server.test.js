@@ -23,3 +23,15 @@ describe('GET /404', () => {
     assert.equal(res.status, 404);
   });
 });
+
+describe('GET /500', () => {
+  it('responds with a 500', async function() {
+    console.log("Testing /500 endpoint for gitlab demo");
+    const res = await request(app)
+      .get('/500')
+      .set('Accept', 'application/json');
+    assert.equal(res.status, 500);
+    assert.equal(res.type, 'application/json');
+    assert.equal(res.body.error, 'Internal Server Error');
+  });
+});
