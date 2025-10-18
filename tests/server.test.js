@@ -50,3 +50,16 @@ describe('GET /delay', () => {
   }
 );
 });
+
+describe('GET /headers', () => {
+  it('responds with custom headers with the github 2nd commit', async function() {
+    const res = await request(app)
+      .get('/headers')
+      .set('Accept', 'application/json');
+    assert.equal(res.status, 200);
+    assert.equal(res.type, 'application/json');
+    assert.equal(res.body.message, 'Check the headers for custom values');
+    assert.equal(res.headers['x-custom-header'], 'CustomHeaderValue');
+  }
+);
+});
